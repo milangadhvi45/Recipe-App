@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="r.css">
+</head>
+<body>
+    <div id="container">
+        <h1>Recipes</h1>
+        <hr>
+        <div id="recipecontainer">
+
+        </div>
+        <button id="addbtn">Add Recipes</button>
+    </div>
+
+    <div id="detailcontainer">
+        <div id="detailheader">
+            <button id="backButton"><img src="/backimg.png" alt=""></button>
+        <input type="text" id="nameinput" placeholder="Add Recipe Name">
+</div>
+      <div id="detailtext">
+        <textarea name="" id="Recipearea" placeholder="Recipe"></textarea>
+        <textarea name="" id="ingridentsarea" placeholder="Ingridients"></textarea>
+</div>
+        <button id="savebtn">Save ➕ Recipe</button>
+        
+    </div>
+
+    <script>
+         function getRecipesFromStorage(){
+            let recipesJSON = JSON.parse(localStorage.getItem('recipe')) || [];
+            return recipesJSON;
+        }
+
+        function saveRecipesToStorage(recipesArray){
+           let recipetosave = localStorage.setItem('recipe', JSON.stringify(recipesArray))
+           // localStorage.setItem('recipe' ,recipetosave );
+        }
+
+            let recipe = getRecipesFromStorage();
+ 
+        let editrecipeid = null;
+
+        let addbtn = document.getElementById('addbtn')
+        let detailcontainer = document.getElementById('detailcontainer')
+        let backButton = document.getElementById('backButton');
+        let savebtn = document.getElementById('savebtn')
+        let container = document.getElementById('container');
+
+        function render(){
+            const recipecontainer = document.getElementById('recipecontainer');
+            recipecontainer.innerHTML = '';
+
+              recipe.forEach((recipe,index) => {
+                const recipeelement = document.createElement('div');
+                recipeelement.innerHTML = `${recipe.name} recipe   `
+                recipeelement.classList.add('recipe-item');
+                recipeelement.style.marginBottom = '1rem' 
+                recipeelement.style.padding = '25px';
+                recipeelement.style.backgroundColor = 'rgb(240, 164, 24)';
+                recipeelement.dataset.id = recipe.id;
+
+                let dates = document.createElement('p');
+                dates.innerText = new Date().toLocaleDateString();
+                dates.className = 'dates';
+                   
+                let delbtn = document.createElement('button');
+                 delbtn.textContent = 'Delete';
+                 delbtn.className = 'deltebtn';
+                recipeelement.appendChild(delbtn);
+                recipeelement.appendChild(dates);
+
+                delbtn.addEventListener('click' , (e) => {
+                    e.stopPropagation()
+                 e.preventDefault();
+                 deletefunc(index);
+                })               
+
+                recipecontainer.appendChild(recipeelement);
+
+            })
+        }
+    
+function showDetailPage(){
+container.style.display = 'none';
+detailcontainer.style.display = 'block';
+}
+
+function showHomePage(){
+      container.style.display = 'block';
+            detailcontainer.style.display = 'none';
+      }
+
+addbtn.addEventListener('click', () => {
+       editingRecipeId = null; 
+       document.getElementById('nameinput').value = '';
+       document.getElementById('Recipearea').value = '';
+       document.getElementById('ingridentsarea').value = '';
+       showDetailPage();
+    })
+
+function deletefunc(del){
+   recipe.splice(del , 1)
+          render();
+ saveRecipesToStorage(recipe) 
+
+    }
+
+         savebtn.addEventListener("click", () => {
+        let name = document.getElementById('nameinput').value
+        let Recipearea = document.getElementById('Recipearea').value;  
+        let ingridentsarea = document.getElementById('ingridentsarea').value;
+      
+    if(editrecipeid === null){
+            const newRecipe = {
+                    id : Date.now(),
+                    name : name,
+                    Recipearea : Recipearea,
+                    ingridentsarea : ingridentsarea                
+            };
+          recipe.push(newRecipe);
+        }
+        else{
+            const recipeToUpdate = recipe.find(recipe => recipe.id === editrecipeid);
+            recipeToUpdate.name = name;
+            recipeToUpdate.Recipearea = Recipearea;
+            recipeToUpdate.ingridentsarea = ingridentsarea;
+        }
+        saveRecipesToStorage(recipe);
+         render();
+         showHomePage();
+         })
+        
+         const recipecontainer = document.getElementById('recipecontainer')
+
+         recipecontainer.addEventListener('click' , (event) => {
+             if (event.target.classList.contains('recipe-item')){
+                let recipeid = Number(event.target.dataset.id)
+                const clickedRecipe = recipe.find(recipe => recipe.id === recipeid);
+
+                document.getElementById('nameinput').value = clickedRecipe.name;
+                document.getElementById('Recipearea').value = clickedRecipe.Recipearea;
+                document.getElementById('ingridentsarea').value = clickedRecipe.ingridentsarea;
+
+                editrecipeid = recipeid;
+           showDetailPage();
+            }
+         })
+
+render();
+
+        backButton.addEventListener('click', showHomePage)
+   </script>
+</body>
+</html>

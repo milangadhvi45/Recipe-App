@@ -1,0 +1,167 @@
+body{
+    background-color: whitesmoke;
+    height: 100%;
+}
+
+#addbtn{
+  margin-left: 46%;
+  margin-top: 42%;
+  color: black;
+   
+  border-radius: 8px;
+  border: none;
+  padding: 15px 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 25px;
+}
+     
+#detailcontainer{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: whitesmoke;
+    display: none;
+    flex-direction: column;
+}
+
+#detailheader{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #333;
+}
+#nameinput{
+    height: 4rem;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    padding: 0rem 2rem;
+
+}
+#backButton{
+     width: 5rem;
+     height: 4rem;
+    font-size: 2.5rem;
+    border-radius: 8px;
+  color: red;
+}
+#detailtext{
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    padding-top: 1rem;
+    padding-left: 2rem;
+    padding-right: 3rem;
+    border: 2rem green;
+ /* flex-grow: 1;*/  
+    overflow-y: auto;
+}
+#Recipearea{
+    width: 15rem;
+    height: 32rem;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    padding: 1rem;
+     background-color: black;
+    color: white;
+}
+#ingridentsarea{
+width: 15rem;
+    height: 32rem;
+    width: 100%;
+    margin-right: 4rem;
+    border: 5px green;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    padding: 1rem;
+    background-color: black;
+    color: white;
+    
+}
+
+#savebtn{
+  margin-left:43.5% ;
+  margin-top: 2rem;
+  background-color: rgb(240, 164, 24);
+  font-size: 1.1rem;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+  color: purple;
+  width: 12rem;
+  align-items: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.recipe-item{
+    position: relative;
+    font-weight: 700;
+    border-radius: 8px;
+    font-size: 1.4rem;
+}
+
+.deltebtn{
+    position: absolute;
+    top: 25px;
+    background-color: transparent;
+    color: red;
+    font-weight: 600;
+    padding: 8px 15px;
+    border: none;
+    right: 10px;
+}
+
+.dates{
+        display: flex;
+        font-size: 0.8rem;
+        margin: 0;
+        padding: 0%;
+
+}
+
+.datein{
+    font-size: 11rem;
+}
+
+
+
+
+/*
+#detailcontainer{
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: whitesmoke;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+}
+
+#detailheader{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+#backButton{
+    display: flex;
+    justify-content: flex-start;
+}
+#detailtext{
+    display: flex;
+    justify-content: center;
+
+}
+
+//
+*/
